@@ -1,0 +1,30 @@
+# NPM Configuration - Copy to ~/.npmrc for local publishing
+# This file shows recommended npm configuration settings
+
+# Registry
+registry=https://registry.npmjs.org/
+
+# Authentication (Generated via npm login or access token)
+# //registry.npmjs.org/:_authToken=YOUR_NPM_TOKEN_HERE
+
+# Publishing settings
+access=public
+
+# Install settings
+legacy-peer-deps=false
+save=true
+save-exact=false
+
+# Script settings
+script-shell=/bin/bash
+
+# Optional: For 2FA
+# This will prompt for OTP during publish
+# (not needed in .npmrc, handled via CLI)
+
+# Optional: Automatic .npmrc generation
+# Run: npm login --scope=@yourscope --registry=https://registry.npmjs.org/
+# This will create ~/.npmrc automatically
+
+# DO NOT COMMIT YOUR REAL TOKEN TO GIT!
+# Use GitHub Secrets instead for CI/CD
