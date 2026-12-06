@@ -15,6 +15,7 @@ export const DEFAULT_SENSITIVE_FIELDS = [
   'refreshToken',
   'bearer',
   'authorization',
+  'auth',
   'cookie',
   'set-cookie',
   'session',

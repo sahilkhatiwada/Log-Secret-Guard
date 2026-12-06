@@ -73,7 +73,6 @@ export function morganMiddleware(options: MorganMiddlewareOptions = {}) {
     
     // Track response
     let statusCode = 200;
-    let responseBody: any = null;
     
     // Override res.end
     res.end = function(...args: any[]) {
@@ -97,9 +96,8 @@ export function morganMiddleware(options: MorganMiddlewareOptions = {}) {
     };
     
     // Override res.send
-    res.send = function(data: any) {
-      responseBody = data;
-      return originalSend.apply(res, arguments);
+    res.send = function(...args: any[]) {
+      return originalSend.apply(res, args);
     };
     
     next();

@@ -86,13 +86,18 @@ function redactPlainObject(
   const obj = value as Record<string, unknown>;
 
   for (const key of Object.keys(obj)) {
+    const propValue = obj[key];
     const isSensitive = isSensitiveKey(key, context.sensitiveFields, context.options.caseSensitive);
 
     if (isSensitive) {
-      result[key] = context.options.replacement;
+      // Preserve null and undefined values
+      if (propValue === null || propValue === undefined) {
+        result[key] = propValue;
+      } else {
+        result[key] = context.options.replacement;
+      }
     } else {
       try {
-        const propValue = obj[key];
         result[key] = redactValue(propValue, context, depth + 1);
       } catch {
         // If property access throws, skip it
