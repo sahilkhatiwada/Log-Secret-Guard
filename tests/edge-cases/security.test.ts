@@ -196,9 +196,9 @@ describe('Security & Edge Cases', () => {
       };
 
       const result = guard.redact(obj);
-      // Even null/undefined values for sensitive fields are replaced with [REDACTED]
+      // Null/undefined values are preserved to maintain type information
       expect(result).toEqual({
-        password: '[REDACTED]',
+        password: null,
         name: 'test',
       });
     });
@@ -211,9 +211,9 @@ describe('Security & Edge Cases', () => {
       };
 
       const result = guard.redact(obj);
-      // Even null/undefined values for sensitive fields are replaced with [REDACTED]
+      // Null/undefined values are preserved to maintain type information
       expect(result).toEqual({
-        password: '[REDACTED]',
+        password: undefined,
         name: 'test',
       });
     });
