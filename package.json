@@ -1,0 +1,101 @@
+{
+  "name": "log-secret-guard",
+  "version": "1.0.0",
+  "description": "Keep secrets out of your logs. A lightweight Node.js library that detects and redacts sensitive information.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./pino": {
+      "types": "./dist/integrations/pino.d.ts",
+      "import": "./dist/integrations/pino.js",
+      "require": "./dist/integrations/pino.cjs"
+    },
+    "./winston": {
+      "types": "./dist/integrations/winston.d.ts",
+      "import": "./dist/integrations/winston.js",
+      "require": "./dist/integrations/winston.cjs"
+    },
+    "./console": {
+      "types": "./dist/integrations/console.d.ts",
+      "import": "./dist/integrations/console.js",
+      "require": "./dist/integrations/console.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
+    "type-check": "tsc --noEmit",
+    "benchmark": "tsx benchmarks/run.ts",
+    "prepublishOnly": "npm run build && npm run test && npm run lint"
+  },
+  "keywords": [
+    "logging",
+    "security",
+    "redact",
+    "sanitize",
+    "secrets",
+    "passwords",
+    "tokens",
+    "api-keys",
+    "credentials",
+    "pino",
+    "winston"
+  ],
+  "author": "Lognix",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lognix/log-secret-guard"
+  },
+  "homepage": "https://github.com/lognix/log-secret-guard",
+  "bugs": {
+    "url": "https://github.com/lognix/log-secret-guard/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "@vitest/coverage-v8": "^1.1.0",
+    "@vitest/ui": "^1.1.0",
+    "eslint": "^8.56.0",
+    "pino": "^8.17.2",
+    "prettier": "^3.1.1",
+    "tsup": "^8.0.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0",
+    "winston": "^3.11.0"
+  },
+  "peerDependencies": {
+    "pino": ">=8.0.0",
+    "winston": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "pino": {
+      "optional": true
+    },
+    "winston": {
+      "optional": true
+    }
+  }
+}
